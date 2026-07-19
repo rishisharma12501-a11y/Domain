@@ -477,7 +477,7 @@
                         const target = parseInt(num.getAttribute('data-target')) || 24;
                         animateValue(num, 0, target, 2000);
                     });
-                    Observer.unobserve(entry.target);
+                    observer.unobserve(entry.target);
                 }
             });
         });
