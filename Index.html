@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOMAIN™ • All-in-One Digital Marketplace</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --neon-red: #ff0033;
+            --purple: #9b4dff;
+            --black: #0a0a0a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--black);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px var(--neon-red),
+                        0 0 20px var(--neon-red),
+                        0 0 40px var(--purple);
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: white;
+        }
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 42px;
+            margin: 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-red), var(--purple));
+            color: white;
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 50px rgba(255, 0, 51, 0.8);
+        }
+        
+        .section {
+            padding: 120px 5%;
+            position: relative;
+        }
+        
+        .section-heading {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: white;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: rgba(20, 20, 30, 0.8);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(155, 77, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-20px) rotate(2deg);
+            border-color: var(--neon-red);
+            box-shadow: 0 30px 60px rgba(255, 0, 51, 0.3);
+        }
+        
+        .neon-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(155,77,255,0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .product-card:hover .neon-glow {
+            opacity: 1;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-red), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        footer {
+            background: #050505;
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+        
+        .dolphin {
+            position: absolute;
+            font-size: 120px;
+            opacity: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="logo neon-text">DOMAIN™</div>
+        <nav>
+            <a href="#marketplace" style="color:white; margin:0 15px; text-decoration:none;">Marketplace</a>
+            <a href="#collections" style="color:white; margin:0 15px; text-decoration:none;">Collections</a>
+            <a href="#why" style="color:white; margin:0 15px; text-decoration:none;">Why Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero / Awakening -->
+    <section class="hero" id="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1 class="neon-text">DOMAIN™</h1>
+            <p class="tagline">ALL-IN-ONE DIGITAL MARKETPLACE</p>
+            <p style="font-size: 1.5rem; max-width: 600px; margin: 0 auto 2rem; opacity: 0.85;">
+                Everything Digital. One Destination.
+            </p>
+            <div>
+                <a href="https://t.me/Crescent_bloom_bot" target="_blank" class="btn btn-primary">🚀 Enter DOMAIN</a>
+                <a href="https://t.me/Meridon_moon" target="_blank" class="btn" style="background: rgba(255,255,255,0.1); color:white;">💬 Contact Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why DOMAIN -->
+    <section class="section" id="why" style="background: linear-gradient(180deg, #0a0a0a, #1a0033);">
+        <h2 class="section-heading">Why DOMAIN?</h2>
+        <div class="cards-grid" style="max-width: 1200px; margin: 0 auto;">
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--neon-red);">⚡ Scripts</h3>
+                <p>Automation resources and utilities for developers and researchers.</p>
+            </div>
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--purple);">🤖 Telegram</h3>
+                <p>Bots, utilities, integrations and premium tools.</p>
+            </div>
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">🌐 Web Tools</h3>
+                <p>Modern web resources and developer utilities.</p>
+            </div>
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: #00ffcc;">🗄 Databases</h3>
+                <p>Curated collections and research resources.</p>
+            </div>
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">🔐 APIs</h3>
+                <p>Reliable integrations and developer resources.</p>
+            </div>
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">🛠 Utilities</h3>
+                <p>Everything to enhance your workflow and productivity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace -->
+    <section class="section" id="marketplace" style="background: #0a0a0a;">
+        <h2 class="section-heading">One Marketplace.<br>Endless Resources.</h2>
+        <div class="cards-grid" style="max-width: 1200px; margin: 0 auto;">
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <span style="color: #ffaa00; font-size: 0.9rem;">FEATURED</span>
+                <h3 style="font-size: 1.8rem; margin: 1rem 0;">SQL Toolkit</h3>
+                <p style="margin: 1rem 0; opacity: 0.8;">Advanced database utilities &amp; injection tools</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                    <span style="font-size: 2rem; font-weight: 700; color: var(--neon-red);">850 Credits</span>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" style="color: white; text-decoration: none;">Explore →</a>
+                </div>
+            </div>
+            
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 1.8rem; margin: 1rem 0;">Telegram Toolkit</h3>
+                <p style="margin: 1rem 0; opacity: 0.8;">Premium bots, scrapers &amp; utilities</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                    <span style="font-size: 2rem; font-weight: 700; color: var(--purple);">550 Credits</span>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" style="color: white; text-decoration: none;">Explore →</a>
+                </div>
+            </div>
+            
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 1.8rem; margin: 1rem 0;">Web Utilities</h3>
+                <p style="margin: 1rem 0; opacity: 0.8;">Modern web tools &amp; automation scripts</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                    <span style="font-size: 2rem; font-weight: 700;">999 Credits</span>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" style="color: white; text-decoration: none;">Explore →</a>
+                </div>
+            </div>
+            
+            <div class="product-card glass">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 1.8rem; margin: 1rem 0;">Database Collection</h3>
+                <p style="margin: 1rem 0; opacity: 0.8;">Massive curated data sets for research</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                    <span style="font-size: 2rem; font-weight: 700; color: #00ffcc;">1200 Credits</span>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" style="color: white; text-decoration: none;">Explore →</a>
+                </div>
+            </div>
+            
+            <div class="product-card glass" style="grid-column: span 2;">
+                <div class="neon-glow"></div>
+                <h3 style="font-size: 2.2rem; margin: 1rem 0; color: var(--neon-red);">🔥 Cyber Arsenal Collection</h3>
+                <p style="margin: 1rem 0; opacity: 0.8; font-size: 1.1rem;">Complete toolkit for cybersecurity education, automation and ethical research.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                    <span style="font-size: 2.5rem; font-weight: 700;">1999 Credits</span>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" class="btn btn-primary" style="padding: 12px 32px; font-size: 1rem;">Get Access</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section" id="collections" style="background: linear-gradient(180deg, #1a0033, #0a0a0a);">
+        <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+            <h2 class="section-heading">🔥 DOMAIN COLLECTIONS</h2>
+            <p style="font-size: 1.4rem; max-width: 700px; margin: 0 auto 3rem; opacity: 0.9;">
+                Premium bundles carefully curated for learners, developers, and security professionals.
+            </p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+                <div class="glass" style="padding: 3rem 2.5rem; max-width: 420px; text-align: left;">
+                    <h3 style="color: var(--neon-red); font-size: 2rem;">Save More</h3>
+                    <ul style="margin: 2rem 0; line-height: 2;">
+                        <li>✔ Bundled pricing advantage</li>
+                        <li>✔ Exclusive resources</li>
+                        <li>✔ Lifetime updates</li>
+                    </ul>
+                    <a href="https://t.me/Crescent_bloom_bot" target="_blank" class="btn btn-primary">Explore Collections →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="section" style="background: #0a0a0a;">
+        <div class="cards-grid" style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <div class="stat">
+                <div class="stat-number" data-target="250">0</div>
+                <p>Digital Resources</p>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="5">0</div>
+                <p>Categories</p>
+            </div>
+            <div class="stat">
+                <div class="stat-number" data-target="12000">0</div>
+                <p>Community Members</p>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24</div>
+                <p>/ 7 Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section class="section" id="why" style="background: linear-gradient(180deg, #0a0a0a, #1a0033);">
+        <h2 class="section-heading">Why Choose DOMAIN?</h2>
+        <div class="cards-grid" style="max-width: 1100px; margin: 0 auto;">
+            <div class="product-card glass">
+                <h3>🚀 Curated Marketplace</h3>
+                <p>Everything organized in one powerful destination.</p>
+            </div>
+            <div class="product-card glass">
+                <h3>🔒 Secure Payments</h3>
+                <p>Multiple gateways with instant verification.</p>
+            </div>
+            <div class="product-card glass">
+                <h3>📦 Instant Delivery</h3>
+                <p>Automatic access after successful purchase.</p>
+            </div>
+            <div class="product-card glass">
+                <h3>🌍 Growing Community</h3>
+                <p>Built for developers, learners and cybersecurity enthusiasts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: linear-gradient(135deg, #1a0033, #0a0a0a); text-align: center;">
+        <div class="glass" style="max-width: 620px; margin: 0 auto; padding: 5rem 3rem;">
+            <h2 style="font-size: 3rem; margin-bottom: 1.5rem;">Ready to explore?</h2>
+            <p style="font-size: 1.4rem; margin-bottom: 3rem; opacity: 0.9;">
+                Join thousands discovering premium digital resources inside DOMAIN™
+            </p>
+            <a href="https://t.me/Crescent_bloom_bot" target="_blank" class="btn btn-primary" style="font-size: 1.4rem; padding: 20px 60px;">🚀 Enter DOMAIN</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo neon-text" style="font-size: 2.2rem; margin-bottom: 1rem;">DOMAIN™</div>
+        <p>Premium Digital Marketplace</p>
+        <div style="margin: 2rem 0;">
+            <a href="https://t.me/Meridon_moon" target="_blank" style="color: #aaa; margin: 0 15px;">Telegram @Meridon_moon</a>
+        </div>
+        <div style="margin-top: 2rem; opacity: 0.5; font-size: 0.9rem;">
+            <a href="#" style="color: #aaa; margin: 0 12px; text-decoration: none;">Privacy Policy</a>
+            <a href="#" style="color: #aaa; margin: 0 12px; text-decoration: none;">Terms</a>
+            <a href="#" style="color: #aaa; margin: 0 12px; text-decoration: none;">Refund Policy</a>
+        </div>
+        <p style="margin-top: 3rem; opacity: 0.4;">© 2026 DOMAIN™ • All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Particles.js config
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": ["#ff0033", "#9b4dff", "#ffffff"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#9b4dff",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out"
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "repulse" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                }
+            },
+            "retina_detect": true
+        });
+
+        // GSAP Animations
+        gsap.from(".hero-content h1", { y: 100, opacity: 0, duration: 1.2, ease: "power4.out" });
+        gsap.from(".hero-content p", { y: 60, opacity: 0, duration: 1, delay: 0.4, stagger: 0.2 });
+        
+        // Animate counters
+        function animateValue(id, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                if (id) id.innerHTML = value + (id.dataset.suffix || '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    id.innerHTML = end + (id.dataset.suffix || '');
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Trigger counters when scrolled into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const target = parseInt(num.getAttribute('data-target')) || 24;
+                        animateValue(num, 0, target, 2000);
+                    });
+                    Observer.unobserve(entry.target);
+                }
+            });
+        });
+        
+        observer.observe(document.querySelector('.cards-grid'));
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                document.querySelector('header').style.background = 'rgba(10,10,10,0.95)';
+            } else {
+                document.querySelector('header').style.background = 'transparent';
+            }
+        });
+        
+        console.log('%cDOMAIN™ Landing Page Loaded Successfully ✨', 'color: #ff0033; font-size: 14px;');
+    </script>
+</body>
+</html>
